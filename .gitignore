@@ -1,0 +1,45 @@
+# Local assistant / coding-agent state
+.agents/
+.codex/
+.claude/
+
+# Generated submission artifacts
+deliverables/
+*.zip
+*.7z
+*.rar
+
+# Office documents and temporary lock files
+*.ppt
+*.pptx
+*.pps
+*.ppsx
+*.doc
+*.docx
+*.xls
+*.xlsx
+~$*
+
+# Python / local server cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / frontend dependencies and build output
+node_modules/
+dist/
+build/
+.vite/
+.next/
+
+# Logs and environment files
+*.log
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

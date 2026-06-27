@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多源信息核验助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Claim-level Evidence Workspace</p>
+          <h1>多源信息核验助手</h1>
+          <p class="topbar-subtitle">支持示例载入，也支持用户自由输入文本并动态抽取待核验断言。</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="loadExampleBtn" type="button">载入示例</button>
+          <button class="primary-button" id="verifyBtn" type="button">开始核验</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="input-panel">
+          <div class="panel-heading">
+            <span>01</span>
+            <div>
+              <h2>待核验文本</h2>
+              <p>输入研究、新闻或报告中的描述，系统会拆解为可核验断言。</p>
+            </div>
+          </div>
+          <textarea id="sourceText" spellcheck="false"></textarea>
+          <div class="control-row">
+            <label>
+              场景
+              <select id="scenarioSelect">
+                <option value="ai">AI 技术进展</option>
+                <option value="paper">论文结论转述</option>
+                <option value="report">调研报告数据</option>
+              </select>
+            </label>
+            <label>
+              核验深度
+              <select id="depthSelect">
+                <option value="balanced">平衡</option>
+                <option value="strict">严格</option>
+                <option value="fast">快速</option>
+              </select>
+            </label>
+          </div>
+          <div class="pipeline">
+            <div class="stage active" data-stage="extract">断言抽取</div>
+            <div class="stage" data-stage="retrieve">证据检索</div>
+            <div class="stage" data-stage="score">质量评估</div>
+            <div class="stage" data-stage="report">报告生成</div>
+          </div>
+        </section>
+
+        <section class="claims-panel">
+          <div class="panel-heading">
+            <span>02</span>
+            <div>
+              <h2>断言级核验</h2>
+              <p>每条断言都对应支持、反驳或缺失证据。</p>
+            </div>
+          </div>
+          <div id="claimList" class="claim-list"></div>
+        </section>
+
+        <aside class="evidence-panel">
+          <div class="panel-heading">
+            <span>03</span>
+            <div>
+              <h2>证据与可信度</h2>
+              <p>来源质量、时效性和相关性共同决定结论。</p>
+            </div>
+          </div>
+          <div id="evidenceDetail" class="evidence-detail"></div>
+        </aside>
+
+        <section class="report-panel">
+          <div class="panel-heading">
+            <span>04</span>
+            <div>
+              <h2>核验报告</h2>
+              <p>生成可解释、可追溯、带引用的核验结论。</p>
+            </div>
+          </div>
+          <div class="report-actions">
+            <button class="secondary-button" id="generateReportBtn" type="button">生成报告</button>
+            <button class="ghost-button" id="copyReportBtn" type="button">复制报告</button>
+          </div>
+          <article id="reportOutput" class="report-output"></article>
+        </section>
+
+        <aside class="trace-panel">
+          <div class="panel-heading">
+            <span>05</span>
+            <div>
+              <h2>Agent 轨迹</h2>
+              <p>保留规划、检索、判断和用户反馈过程。</p>
+            </div>
+          </div>
+          <ol id="traceList" class="trace-list"></ol>
+        </aside>
+      </main>
+    </div>
+
+    <template id="claimTemplate">
+      <button class="claim-card" type="button">
+        <div class="claim-topline">
+          <span class="status-pill"></span>
+          <span class="score"></span>
+        </div>
+        <h3></h3>
+        <p></p>
+        <div class="claim-bars">
+          <span style="--value: 0"></span>
+          <span style="--value: 0"></span>
+          <span style="--value: 0"></span>
+        </div>
+      </button>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
